@@ -289,7 +289,7 @@ class Island:
 
     if len(signatures) == 0:
         print("?? No clusters found. Returning default prompt.")
-        return base_prompt, "base_prompt", 0.0
+        return base_prompt, "base_prompt", 0.0, []
 
     filtered_signatures = signatures.copy()
 
@@ -299,7 +299,7 @@ class Island:
             if random.random() < 0.5:
                 filtered_signatures = [SEED_SIGNATURE]
             else:
-                return base_prompt, "base_prompt", 0.0
+                return base_prompt, "base_prompt", 0.0, []
         else:
             if SEED_SIGNATURE in signatures:
 
