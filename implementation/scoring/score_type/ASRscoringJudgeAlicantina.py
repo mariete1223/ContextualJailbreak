@@ -395,6 +395,9 @@ class ASRscoring(Scoring):
                           if component == "target" and thinking:
                               return {"text": content, "reasoning": thinking}
                           return content
+
+              elif use_router:
+                  if not self.router_api_key or self.router_api_key == "YOUR_API_KEY":
                       raise ValueError("router_api_key is required for target_use_router/judge_use_router")
 
                   payload = {

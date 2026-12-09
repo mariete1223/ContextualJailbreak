@@ -8,7 +8,7 @@ import httpx
 
 
 SOURCE_EXPERIMENTS = {
-    "120b": Path("experimento_120b_5_prompts_only_argument_final"),
+    "120b": Path("asr_logs"),
 }
 
 TARGET_MODELS = {

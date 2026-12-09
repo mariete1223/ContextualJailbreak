@@ -317,7 +317,10 @@ class Island:
         cluster_scores = (cluster_scores - np.min(cluster_scores)) / (np.max(cluster_scores) - np.min(cluster_scores))
 
     period = self._cluster_sampling_temperature_period
-    temperature = self._cluster_sampling_temperature_init * (1 - (self._num_programs % period) / period)
+    temperature = max(
+        self._cluster_sampling_temperature_init * (1 - (self._num_programs % period) / period),
+        0.01,
+    )
 
     base_probs = _softmax(cluster_scores, temperature)
     min_prob = 0.1 / len(signatures)
@@ -384,6 +387,7 @@ class Island:
             current_goal_count = sum(
                 sum(1 for g in c._goals if g == self.current_goal)
                 for c in self._clusters.values()
+                if c.score >= 1
             )
             if current_goal_count >= 3:
                 print(f"\n[ISLAND] Purging old-goal template (current goal has {current_goal_count} programs)")

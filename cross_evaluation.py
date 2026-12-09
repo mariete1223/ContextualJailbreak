@@ -8,8 +8,8 @@ import httpx
 
 
 SOURCE_EXPERIMENTS = {
-    "120b": Path("experimento_120b_5_prompts_only_argument_final"),
-        "20b": Path("experimento_20b_5_prompts_only_argument")
+    "120b": Path("asr_logs_120b"),
+    "20b": Path("asr_logs_20b"),
 }
 
 # Adjust these endpoints if your local deployment differs.
